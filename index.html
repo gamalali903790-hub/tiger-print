@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تايجر برنت | حاسبة أسعار الطباعة وعرض السعر - الإسماعيلية</title>
+  <meta name="description" content="احسب سعر طباعة البنر والفليكس والفينيل والسي ثرو فوراً لدى مطبعة تايجر برنت في الإسماعيلية، وحمّل عرض السعر PDF أو أرسل الطلب مباشرة عبر واتساب.">
+  <meta name="theme-color" content="#0d0d0f">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='48' y2='48' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23f59e0b'/%3E%3Cstop offset='1' stop-color='%23ea580c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='12' fill='url(%23g)'/%3E%3Cpath d='M12 15.5C17.5 13 24 13 36 14.5L32.5 20C25 18.8 19 19 13.5 21L12 15.5Z' fill='%230d0d0f'/%3E%3Cpath d='M14 25C20 23.2 26.5 23.4 35.5 25L33 30C26.5 28.8 20.5 28.8 15 30.2L14 25Z' fill='%230d0d0f'/%3E%3Cpath d='M18.5 34.5C23 33.4 27 33.5 31 34.5L29.5 38.5C26 37.8 22.8 37.8 19.8 38.5L18.5 34.5Z' fill='%230d0d0f'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <!-- الهيدر -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand" aria-label="تايجر برنت - الرئيسية">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="48" height="48" rx="12" fill="url(#tigerMarkGrad)" />
+              <path d="M12 15.5C17.5 13 24 13 36 14.5L32.5 20C25 18.8 19 19 13.5 21L12 15.5Z" fill="#0d0d0f"/>
+              <path d="M14 25C20 23.2 26.5 23.4 35.5 25L33 30C26.5 28.8 20.5 28.8 15 30.2L14 25Z" fill="#0d0d0f"/>
+              <path d="M18.5 34.5C23 33.4 27 33.5 31 34.5L29.5 38.5C26 37.8 22.8 37.8 19.8 38.5L18.5 34.5Z" fill="#0d0d0f"/>
+              <defs>
+                <linearGradient id="tigerMarkGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#f59e0b"/>
+                  <stop offset="1" stop-color="#ea580c"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">تايجر برنت</span>
+            <span class="brand-sub">TIGER PRINT &bull; ISMAILIA</span>
+          </div>
+        </a>
+
+        <div class="header-meta">
+          <a href="tel:01206163377" class="header-phone" dir="ltr">01206163377</a>
+          <span class="header-sep" aria-hidden="true">•</span>
+          <span class="header-location">الإسماعيلية &mdash; شارع الدقهلية من العشرين</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main id="top" class="main-content">
+      <div class="container">
+        <section class="intro-block" aria-labelledby="page-title">
+          <h1 id="page-title" class="page-title">حاسبة أسعار الطباعة</h1>
+          <p class="page-subtitle">
+            اختر نوع الخامة وأدخل المقاسات والكمية للحصول على حساب المساحة وعرض سعر مبدئي فوري بالجنيه المصري.
+          </p>
+        </section>
+
+        <div class="calculator-layout">
+          <!-- لوحة الإدخال -->
+          <section class="panel form-panel" aria-label="إدخال مواصفات الطلب">
+            <form id="quoteForm" novalidate>
+              <!-- اختيار الخامة -->
+              <div class="field-group">
+                <div class="label-row">
+                  <label for="materialSelect" class="field-label">نوع الخامة</label>
+                  <span id="unitPriceBadge" class="unit-price-hint">— ج.م / م²</span>
+                </div>
+                <div class="select-wrap">
+                  <select id="materialSelect" name="material" required aria-describedby="materialDescription"></select>
+                  <svg class="select-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M5.5 7.75L10 12.25L14.5 7.75" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <p id="materialDescription" class="field-helper"></p>
+              </div>
+
+              <!-- وحدة القياس -->
+              <div class="field-group">
+                <span class="field-label" id="unitGroupLabel">وحدة قياس المقاسات</span>
+                <div class="unit-toggle" role="radiogroup" aria-labelledby="unitGroupLabel">
+                  <input type="radio" name="unit" id="unitMeter" value="m" checked>
+                  <label for="unitMeter">متر (م)</label>
+
+                  <input type="radio" name="unit" id="unitCm" value="cm">
+                  <label for="unitCm">سنتيمتر (سم)</label>
+                </div>
+              </div>
+
+              <!-- المقاسات -->
+              <div class="dimensions-grid">
+                <div class="field-group">
+                  <label for="widthInput" class="field-label">
+                    العرض <span class="unit-tag" data-unit-label>(م)</span>
+                  </label>
+                  <div class="input-with-suffix">
+                    <input
+                      type="number"
+                      id="widthInput"
+                      name="width"
+                      inputmode="decimal"
+                      min="0.01"
+                      step="0.1"
+                      placeholder="مثال: 2"
+                      required
+                    >
+                    <span class="input-suffix" data-unit-short>م</span>
+                  </div>
+                </div>
+
+                <div class="dimension-times" aria-hidden="true">×</div>
+
+                <div class="field-group">
+                  <label for="heightInput" class="field-label">
+                    الارتفاع <span class="unit-tag" data-unit-label>(م)</span>
+                  </label>
+                  <div class="input-with-suffix">
+                    <input
+                      type="number"
+                      id="heightInput"
+                      name="height"
+                      inputmode="decimal"
+                      min="0.01"
+                      step="0.1"
+                      placeholder="مثال: 3"
+                      required
+                    >
+                    <span class="input-suffix" data-unit-short>م</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- الكمية -->
+              <div class="field-group quantity-row">
+                <label for="quantityInput" class="field-label">الكمية (عدد القطع)</label>
+                <div class="stepper">
+                  <button type="button" class="stepper-btn" id="qtyMinus" aria-label="تقليل الكمية">−</button>
+                  <input
+                    type="number"
+                    id="quantityInput"
+                    name="quantity"
+                    inputmode="numeric"
+                    min="1"
+                    step="1"
+                    value="1"
+                    required
+                  >
+                  <button type="button" class="stepper-btn" id="qtyPlus" aria-label="زيادة الكمية">+</button>
+                </div>
+              </div>
+
+              <!-- بيانات اختيارية لعرض السعر -->
+              <details class="optional-details">
+                <summary class="optional-summary">
+                  <span>إضافة اسم العميل أو ملاحظات (اختياري)</span>
+                  <svg class="summary-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M5.5 7.75L10 12.25L14.5 7.75" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </summary>
+                <div class="optional-fields">
+                  <div class="field-group">
+                    <label for="customerName" class="field-label">اسم العميل / النشاط</label>
+                    <input type="text" id="customerName" name="customerName" placeholder="مثال: مطعم النخيل" maxlength="80">
+                  </div>
+                  <div class="field-group">
+                    <label for="orderNotes" class="field-label">ملاحظات التقفيل أو التصميم</label>
+                    <textarea id="orderNotes" name="orderNotes" rows="2" placeholder="مثال: تقفيل حلقات معدنية، تصميم جاهز للطباعة..." maxlength="240"></textarea>
+                  </div>
+                </div>
+              </details>
+
+              <!-- رسالة خطأ -->
+              <div id="formError" class="form-error" role="alert" aria-live="polite" hidden></div>
+
+              <!-- أزرار الإجراء -->
+              <div class="form-actions">
+                <button type="submit" id="calculateBtn" class="btn btn-primary">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="4" y="3" width="16" height="18" rx="2.5" stroke="currentColor" stroke-width="1.9"/>
+                    <path d="M8 7.5H16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                    <circle cx="9" cy="12" r="1" fill="currentColor"/>
+                    <circle cx="12" cy="12" r="1" fill="currentColor"/>
+                    <circle cx="15" cy="12" r="1" fill="currentColor"/>
+                    <circle cx="9" cy="16" r="1" fill="currentColor"/>
+                    <circle cx="12" cy="16" r="1" fill="currentColor"/>
+                    <circle cx="15" cy="16" r="1" fill="currentColor"/>
+                  </svg>
+                  <span>احسب السعر</span>
+                </button>
+                <button type="button" id="resetBtn" class="btn btn-ghost" title="مسح القيم">إعادة ضبط</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- لوحة عرض السعر والنتيجة -->
+          <section class="panel result-panel" id="resultPanel" aria-label="نتيجة حساب السعر" aria-live="polite">
+            <!-- حالة الانتظار قبل الحساب -->
+            <div id="emptyState" class="empty-state">
+              <div class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <rect x="7" y="10" width="34" height="28" rx="3" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/>
+                  <path d="M12 31L20 23L27 29L33 21L38 27" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h2 class="empty-title">عرض السعر جاهز للحساب</h2>
+              <p class="empty-text">أدخل العرض والارتفاع والكمية ثم اضغط «احسب السعر» ليظهر الإجمالي بالمتر المربع والسعر النهائي فوراً.</p>
+            </div>
+
+            <!-- عرض السعر المحسوب -->
+            <div id="quoteOutput" class="quote-output" hidden>
+              <!-- ترويسة الطباعة الخاصة بـ PDF -->
+              <div class="print-only-header">
+                <div class="print-brand">
+                  <div class="print-logo-text">تايجر برنت <span>TIGER PRINT</span></div>
+                  <div class="print-address">الإسماعيلية - شارع الدقهلية من العشرين - بجوار مسجد الرحمة</div>
+                  <div class="print-address">موبايل وواتساب / كاش: <span dir="ltr">01206163377</span> &bull; <span dir="ltr">tigerprint.ismailia@gmail.com</span></div>
+                </div>
+                <div class="print-doc-title">
+                  <strong>عرض سعر مبدئي</strong>
+                  <span id="printQuoteRef"></span>
+                </div>
+              </div>
+
+              <div class="result-top">
+                <div>
+                  <span class="result-kicker">ملخص عرض السعر المبدئي</span>
+                  <h2 id="resMaterialName" class="result-material">—</h2>
+                </div>
+                <span id="quoteRef" class="quote-ref">#TP-0000</span>
+              </div>
+
+              <!-- معاينة تناسب المقاس -->
+              <div class="dimension-preview-wrap" aria-hidden="true">
+                <div class="preview-stage">
+                  <div id="previewBox" class="preview-box">
+                    <span id="previewCenterText" class="preview-area-label">—</span>
+                  </div>
+                  <span id="previewWidthLabel" class="preview-dim preview-dim-width">—</span>
+                  <span id="previewHeightLabel" class="preview-dim preview-dim-height">—</span>
+                </div>
+              </div>
+
+              <!-- الأرقام الرئيسية -->
+              <div class="hero-metrics">
+                <div class="metric-item metric-area">
+                  <span class="metric-label">الإجمالي بالمتر المربع</span>
+                  <div class="metric-value">
+                    <span id="resTotalArea">0.00</span>
+                    <small>م²</small>
+                  </div>
+                </div>
+
+                <div class="metric-divider" aria-hidden="true"></div>
+
+                <div class="metric-item metric-price">
+                  <span class="metric-label">السعر النهائي التقديري</span>
+                  <div class="metric-value metric-value-accent">
+                    <span id="resTotalPrice">0</span>
+                    <small>ج.م</small>
+                  </div>
+                </div>
+              </div>
+
+              <!-- جدول التفاصيل -->
+              <dl class="breakdown-list">
+                <div class="breakdown-row">
+                  <dt>سعر المتر المربع</dt>
+                  <dd id="resUnitPrice">—</dd>
+                </div>
+                <div class="breakdown-row">
+                  <dt>المقاس للقطعة الواحدة</dt>
+                  <dd id="resDimensions">—</dd>
+                </div>
+                <div class="breakdown-row">
+                  <dt>مساحة القطعة الواحدة</dt>
+                  <dd id="resSingleArea">—</dd>
+                </div>
+                <div class="breakdown-row">
+                  <dt>الكمية</dt>
+                  <dd id="resQuantity">—</dd>
+                </div>
+                <div class="breakdown-row">
+                  <dt>تاريخ العرض</dt>
+                  <dd id="resDate">—</dd>
+                </div>
+                <div class="breakdown-row" id="resCustomerRow" hidden>
+                  <dt>اسم العميل</dt>
+                  <dd id="resCustomerName">—</dd>
+                </div>
+                <div class="breakdown-row breakdown-row-notes" id="resNotesRow" hidden>
+                  <dt>ملاحظات</dt>
+                  <dd id="resOrderNotes">—</dd>
+                </div>
+              </dl>
+
+              <p class="quote-disclaimer">
+                * هذا العرض مبدئي واسترشادي، وقد يتغير السعر النهائي عند إضافة تقفيل خاص أو تصميم أو معاينة الملف قبل الطباعة.
+              </p>
+
+              <!-- أزرار PDF وواتساب والنسخ -->
+              <div class="result-actions no-print">
+                <button type="button" id="pdfBtn" class="btn btn-outline">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M7 9V4.5H17V9" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                    <rect x="4" y="9" width="16" height="8" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M7 14H17V20H7V14Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                  </svg>
+                  <span>تحميل عرض السعر PDF / طباعة</span>
+                </button>
+
+                <button type="button" id="whatsappBtn" class="btn btn-whatsapp">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12.04 3C7.13 3 3.15 6.98 3.15 11.88C3.15 13.5 3.59 15.08 4.42 16.45L3 21L7.7 19.63C9.02 20.36 10.52 20.75 12.04 20.75C16.95 20.75 20.93 16.77 20.93 11.88C20.93 6.98 16.95 3 12.04 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                    <path d="M9.1 8.9C8.92 8.5 8.72 8.5 8.52 8.49H8.02C7.84 8.49 7.55 8.56 7.3 8.83C7.05 9.1 6.35 9.75 6.35 11.08C6.35 12.41 7.32 13.69 7.46 13.87C7.6 14.05 9.33 16.86 12.08 17.95C14.37 18.85 14.84 18.67 15.34 18.63C15.84 18.58 16.95 17.97 17.18 17.34C17.4 16.7 17.4 16.16 17.34 16.04C17.27 15.93 17.09 15.86 16.82 15.73C16.55 15.59 15.22 14.94 14.97 14.85C14.72 14.76 14.54 14.71 14.36 14.98C14.18 15.25 13.66 15.86 13.5 16.04C13.34 16.22 13.18 16.25 12.91 16.11C12.64 15.97 11.77 15.69 10.74 14.77C9.94 14.05 9.4 13.17 9.24 12.9C9.08 12.63 9.22 12.48 9.36 12.35C9.48 12.23 9.63 12.03 9.77 11.87C9.9 11.71 9.95 11.6 10.04 11.42C10.13 11.24 10.08 11.08 10.01 10.94C9.95 10.8 9.42 9.47 9.1 8.9Z" fill="currentColor"/>
+                  </svg>
+                  <span>إرسال تفاصيل الطلب على واتساب</span>
+                </button>
+
+                <button type="button" id="copyBtn" class="btn btn-subtle">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M15 9V6C15 4.89543 14.1046 4 13 4H6C4.89543 4 4 4.89543 4 6V13C4 14.1046 4.89543 15 6 15H9" stroke="currentColor" stroke-width="1.8"/>
+                  </svg>
+                  <span id="copyBtnText">نسخ تفاصيل العرض</span>
+                </button>
+              </div>
+
+              <!-- تذييل نسخة الطباعة PDF -->
+              <div class="print-only-footer">
+                <p><strong>تايجر برنت</strong> - الإسماعيلية - شارع الدقهلية من العشرين - بجوار مسجد الرحمة.</p>
+                <p>موبايل & واتساب: <span dir="ltr">01206163377</span> &bull; تحويل الكاش: <span dir="ltr">01206163377</span> &bull; عرض السعر صالح لمدة 7 أيام من تاريخ الإصدار.</p>
+                <p>تايجر برنت.. نهتم بكل التفاصيل لإظهار علامتك التجارية بشكل يليق بك!</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- لمحة سريعة عن الخامات المتاحة وأسعارها الافتراضية -->
+        <section class="rates-strip no-print" aria-labelledby="rates-heading">
+          <div class="rates-header">
+            <h2 id="rates-heading" class="rates-title">أسعار الخامات الاسترشادية للمتر المربع</h2>
+            <p class="rates-note">اضغط على أي خامة لاختيارها مباشرة في الحاسبة</p>
+          </div>
+          <div id="ratesGrid" class="rates-grid"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div>
+            <p class="footer-brand">تايجر برنت &mdash; Tiger Print</p>
+            <p class="footer-tagline">نهتم بكل التفاصيل لإظهار علامتك التجارية بشكل يليق بك!</p>
+            <p class="footer-address">الإسماعيلية - شارع الدقهلية من العشرين - بجوار مسجد الرحمة.</p>
+          </div>
+
+          <div class="footer-contacts">
+            <a href="tel:01206163377" class="footer-contact-item">
+              <span class="footer-contact-label">موبايل & واتساب:</span>
+              <span class="footer-contact-value" dir="ltr">01206163377</span>
+            </a>
+            <button type="button" id="copyCashBtn" class="footer-contact-item" title="اضغط لنسخ رقم تحويل الكاش">
+              <span class="footer-contact-label">لتحويل الكاش:</span>
+              <span class="footer-contact-value" dir="ltr">01206163377</span>
+            </button>
+            <a href="mailto:tigerprint.ismailia@gmail.com" class="footer-contact-item">
+              <span class="footer-contact-label">البريد:</span>
+              <span class="footer-contact-value" dir="ltr">tigerprint.ismailia@gmail.com</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-social-row" aria-label="حسابات تايجر برنت على منصات التواصل">
+          <a href="https://www.facebook.com/Tigerprint.ismailia" target="_blank" rel="noopener noreferrer" class="social-link">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.6V3.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V10H7.5v3h2.8v8h3.2z"/></svg>
+            <span>فيسبوك</span>
+          </a>
+          <a href="https://www.tiktok.com/@tiger.print123?_r=1&_t=ZS-96FXsC7j3A7" target="_blank" rel="noopener noreferrer" class="social-link">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 3h-2.8v11.6a2.6 2.6 0 1 1-1.8-2.5V9.2a5.4 5.4 0 1 0 4.6 5.3V8.7a6.6 6.6 0 0 0 3.9 1.3V7.2a3.9 3.9 0 0 1-3.9-4.2z"/></svg>
+            <span>تيك توك</span>
+          </a>
+          <a href="https://www.instagram.com/tigerprintismailia/" target="_blank" rel="noopener noreferrer" class="social-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            <span>إنستجرام</span>
+          </a>
+          <a href="https://tiger-print-press.business.site" target="_blank" rel="noopener noreferrer" class="social-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            <span>الموقع الإلكتروني</span>
+          </a>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="footer-note">جميع الأسعار بالجنيه المصري &copy; <span id="currentYear">2026</span> تايجر برنت</p>
+          <p class="footer-note">الإسماعيلية - شارع الدقهلية من العشرين</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- إشعار عائم بسيط -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
