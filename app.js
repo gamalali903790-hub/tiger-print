@@ -20,25 +20,25 @@ const MATERIALS = [
   {
     id: "banner",
     name: "بنر",
-    pricePerSqm: 100,
+    pricePerSqm: 180,
     description: "خامة خارجية متينة ومقاومة للشمس والمطر — مناسبة لليافطات والإعلانات.",
   },
   {
     id: "flex",
     name: "فليكس",
-    pricePerSqm: 140,
+    pricePerSqm: 300,
     description: "مخصص لليافطات المضيئة والواجهات — يمرر الإضاءة بألوان واضحة وجذابة.",
   },
   {
     id: "vinyl",
     name: "فينيل",
-    pricePerSqm: 150,
+    pricePerSqm: 220,
     description: "ستيكر لاصق بدقة طباعة عالية — مناسب للزجاج والسيارات والديكورات الداخلية.",
   },
   {
     id: "seethrough",
     name: "سي ثرو",
-    pricePerSqm: 180,
+    pricePerSqm: 250,
     description: "فينيل مثقب للواجهات الزجاجية — يعرض التصميم للخارج ويسمح بالرؤية من الداخل.",
   },
   {
