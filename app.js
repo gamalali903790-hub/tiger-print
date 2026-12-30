@@ -1,7 +1,220 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تايجر برنت | مطبعة ودعاية وإعلان بالإسماعيلية</title>
+  <meta name="description" content="دروع وهدايا تكريمية، رول أب، أعلام، طباعة شهادات وديجتال، ودعاية وإعلان بالإسماعيلية.">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+/* الألوان: غيّر القيم دي بألوان موقعك الحالي */
+:root {
+  --primary: #f57c00;
+  --dark: #171717;
+  --bg: #faf8f5;
+  --card: #fff;
+  --text: #222;
+  --muted: #666;
+  --border: #e6e0d8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { font-family: Cairo, Tahoma, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+.container { width: min(1080px, 100% - 32px); margin-inline: auto; }
+.narrow { max-width: 620px; }
+a { color: inherit; }
+
+.navbar { position: sticky; top: 0; z-index: 10; background: var(--dark); color: #fff; }
+.nav-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; min-height: 64px; }
+.logo { font-size: 1.35rem; font-weight: 800; text-decoration: none; }
+.logo span { color: var(--primary); }
+.nav-links { display: flex; gap: 20px; }
+.nav-links a { text-decoration: none; padding: 8px 0; }
+.nav-links a:hover { color: var(--primary); }
+.nav-toggle { display: none; background: none; border: 0; color: #fff; font-size: 1.6rem; min-width: 44px; min-height: 44px; }
+
+.hero { background: var(--dark); color: #fff; text-align: center; padding: 56px 0; border-bottom: 5px solid var(--primary); }
+.hero h1 { font-size: clamp(1.8rem, 6vw, 2.8rem); }
+.hero p { margin: 8px 0 20px; }
+.section { padding: 48px 0; }
+.alt { background: #f1ede6; }
+h2 { margin-bottom: 16px; font-size: 1.6rem; }
+h3 { margin: 28px 0 12px; }
+
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.card, .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+.card { display: flex; flex-direction: column; gap: 8px; border-top: 4px solid var(--primary); }
+.card h4 { font-size: 1.1rem; }
+.card p { color: var(--muted); flex: 1; }
+.columns { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; align-items: start; }
+
+label { display: block; font-weight: 600; margin-bottom: 10px; }
+input, select, textarea { display: block; width: 100%; font: inherit; padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text); }
+.inline { display: flex; align-items: center; gap: 6px; }
+.inline input { width: auto; }
+fieldset { border: 0; margin-bottom: 8px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; }
+.two > label { min-width: 0; }
+.qty { display: flex; gap: 8px; margin-bottom: 10px; }
+.qty button { width: 48px; flex: none; font-size: 1.3rem; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text); }
+.qty input { text-align: center; min-width: 0; }
+
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+.center { justify-content: center; }
+.btn { display: inline-block; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; padding: 9px 16px; border-radius: 8px; border: 2px solid var(--primary); background: var(--primary); color: var(--dark); }
+.btn.ghost { background: transparent; color: inherit; }
+.btn.wa { background: #25d366; border-color: #25d366; }
+.hint { color: var(--muted); }
+.hero .hint, .footer .hint { color: #bbb; }
+.error { color: #b00020; margin-bottom: 8px; }
+.total { font-size: 2.2rem; font-weight: 800; }
+dl > div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed var(--border); padding: 4px 0; }
+dd { text-align: end; overflow-wrap: anywhere; }
+dl { margin-bottom: 14px; }
+.rates { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.rate-card { font: inherit; color: var(--text); cursor: pointer; background: #fff; border: 2px solid var(--border); border-radius: 10px; padding: 10px; }
+.rate-card strong { display: block; }
+.rate-card.is-selected { border-color: var(--primary); }
+
+.footer { background: var(--dark); color: #fff; text-align: center; padding: 32px 0; }
+.toast { position: fixed; bottom: 20px; inset-inline: 16px; margin: auto; width: fit-content; max-width: 90%; background: var(--dark); color: #fff; padding: 10px 18px; border-radius: 8px; z-index: 20; }
+#printSheet { display: none; }
+
+@media (max-width: 760px) {
+  .nav-toggle { display: block; }
+  .nav-links { display: none; width: 100%; flex-direction: column; gap: 0; padding-bottom: 10px; }
+  .nav-links.open { display: flex; }
+  .columns { grid-template-columns: 1fr; }
+}
+@media print {
+  body.printing > *:not(#printSheet) { display: none !important; }
+  body.printing { background: #fff; }
+  body.printing #printSheet { display: block; padding: 24px; }
+}
+</style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="logo" href="#home">تايجر <span>برنت</span></a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="القائمة" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <nav id="navLinks" class="nav-links">
+        <a href="#home">الرئيسية</a>
+        <a href="#services">الخدمات</a>
+        <a href="#calculator">حاسبة الأسعار</a>
+        <a href="#order">طلب سريع</a>
+        <a href="#contact">تواصل معنا</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <h1>مطبعة تايجر برنت</h1>
+        <p>تايجر برنت.. نهتم بكل التفاصيل لإظهار علامتك التجارية بشكل يليق بك!</p>
+        <div class="row center">
+          <a class="btn" href="#services">شوف خدماتنا</a>
+          <a class="btn ghost" href="#calculator">احسب السعر</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <h2>خدماتنا</h2>
+        <div id="servicesList"></div>
+      </div>
+    </section>
+
+    <section class="section alt" id="calculator">
+      <div class="container">
+        <h2>حاسبة الأسعار وعرض السعر</h2>
+        <p class="hint">للخامات اللي بتتحسب بالمتر المربع. السعر مبدئي.</p>
+        <div class="columns">
+          <form id="quoteForm" class="panel" novalidate>
+            <label>الخامة <select id="materialSelect"></select></label>
+            <p><strong id="unitPriceBadge"></strong></p>
+            <p class="hint" id="materialDescription"></p>
+            <fieldset class="row">
+              <legend>وحدة القياس</legend>
+              <label class="inline"><input type="radio" name="unit" value="m" checked> متر</label>
+              <label class="inline"><input type="radio" name="unit" value="cm"> سنتيمتر</label>
+            </fieldset>
+            <div class="two">
+              <label>العرض <span data-unit-label>(م)</span><input id="widthInput" type="number" min="0" step="any" inputmode="decimal"></label>
+              <label>الارتفاع <span data-unit-label>(م)</span><input id="heightInput" type="number" min="0" step="any" inputmode="decimal"></label>
+            </div>
+            <label for="quantityInput">الكمية</label>
+            <div class="qty">
+              <button type="button" id="qtyMinus" aria-label="تقليل">−</button>
+              <input id="quantityInput" type="number" min="1" step="1" value="1" inputmode="numeric">
+              <button type="button" id="qtyPlus" aria-label="زيادة">+</button>
+            </div>
+            <label>اسم العميل (اختياري)<input id="customerName" autocomplete="name"></label>
+            <label>ملاحظات<textarea id="orderNotes" rows="2"></textarea></label>
+            <p class="error" id="formError" role="alert" hidden></p>
+            <div class="row">
+              <button type="submit" class="btn">احسب السعر</button>
+              <button type="button" class="btn ghost" id="resetBtn">مسح</button>
+            </div>
+          </form>
+
+          <div class="panel" id="resultPanel">
+            <p class="hint" id="emptyState">اكتب المقاس واضغط «احسب السعر».</p>
+            <div id="quoteOutput" hidden>
+              <p class="hint">عرض سعر <span id="quoteRef" dir="ltr"></span></p>
+              <p class="total"><span id="resTotalPrice"></span> ج.م</p>
+              <dl id="quoteDetails"></dl>
+              <div class="row">
+                <button type="button" class="btn wa" id="whatsappBtn">إرسال واتساب</button>
+                <button type="button" class="btn" id="pdfBtn">طباعة / PDF</button>
+                <button type="button" class="btn ghost" id="copyBtn">نسخ التفاصيل</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <h3>أسعار المتر المربع</h3>
+        <div class="rates" id="ratesGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="order">
+      <div class="container narrow">
+        <h2>طلب سريع</h2>
+        <form id="orderForm" class="panel">
+          <label>اسم العميل<input id="orderName" required autocomplete="name"></label>
+          <label>الخدمة<select id="orderService" required></select></label>
+          <label>المقاس أو الكمية<input id="orderSize" required placeholder="مثال: 10 دروع، أو 2×3 متر"></label>
+          <label>ملاحظات<textarea id="orderDetails" rows="3"></textarea></label>
+          <div class="row">
+            <button type="submit" class="btn wa">إرسال على واتساب</button>
+            <button type="button" class="btn" id="orderPdfBtn">طباعة / PDF</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="container">
+      <p class="logo">تايجر <span>برنت</span></p>
+      <p>تايجر برنت - شارع الدقهلية من العشرين، الإسماعيلية (بجوار مسجد الرحمة)</p>
+      <p>موبايل وواتساب: <a href="tel:01206163377" dir="ltr">01206163377</a></p>
+      <p>البريد: <a href="mailto:tigerprint.ismailia@gmail.com">tigerprint.ismailia@gmail.com</a></p>
+      <button type="button" class="btn ghost" id="copyCashBtn">نسخ رقم تحويل الكاش</button>
+      <p class="hint">© <span id="currentYear"></span> تايجر برنت</p>
+    </div>
+  </footer>
+
+  <div id="printSheet"></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script>
 /** إعدادات مطبعة تايجر برنت: عدّل الأرقام والأسعار والخدمات من هنا */
 const STORE_CONFIG = {
   name: "تايجر برنت",
-  address: "الإسماعيلية - شارع الدقهلية من العشريني - بجوار مسجد الرحمة",
+  address: "الإسماعيلية - شارع الدقهلية من العشرين - بجوار مسجد الرحمة",
   phone: "01206163377",
   cashNumber: "01206163377",
   email: "tigerprint.ismailia@gmail.com",
@@ -300,3 +513,6 @@ $("orderPdfBtn").addEventListener("click", () => {
   const rows = orderRows();
   if (rows) printSheet("طلب عرض سعر مبدئي", [...rows, ["السعر", "يتحدد مع المطبعة"]]);
 });
+</script>
+</body>
+</html>
