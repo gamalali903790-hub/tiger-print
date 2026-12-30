@@ -1,559 +1,302 @@
-/**
- * إعدادات مطبعة تايجر برنت (Tiger Print)
- * ---------------------------------------------------------
- * لتعديل رقم الواتساب أو أسعار المتر المربع، عدّل القيم أدناه فقط.
- */
+/** إعدادات مطبعة تايجر برنت: عدّل الأرقام والأسعار والخدمات من هنا */
 const STORE_CONFIG = {
   name: "تايجر برنت",
   address: "الإسماعيلية - شارع الدقهلية من العشرين - بجوار مسجد الرحمة",
   phone: "01206163377",
   cashNumber: "01206163377",
   email: "tigerprint.ismailia@gmail.com",
-  tagline: "تايجر برنت.. نهتم بكل التفاصيل لإظهار علامتك التجارية بشكل يليق بك!",
   currency: "ج.م",
-  // رقم واتساب المطبعة بصيغة دولية بدون + أو مسافات
   whatsappNumber: "201206163377",
 };
 
-// قائمة الخامات وأسعارها الافتراضية لكل متر مربع (بالجنيه المصري)
+// أسعار المتر المربع
 const MATERIALS = [
-  {
-    id: "banner",
-    name: "بنر",
-    pricePerSqm: 180,
-    description: "خامة خارجية متينة ومقاومة للشمس والمطر — مناسبة لليافطات والإعلانات.",
-  },
-  {
-    id: "flex",
-    name: "فليكس",
-    pricePerSqm: 300,
-    description: "مخصص لليافطات المضيئة والواجهات — يمرر الإضاءة بألوان واضحة وجذابة.",
-  },
-  {
-    id: "vinyl",
-    name: "فينيل",
-    pricePerSqm: 220,
-    description: "ستيكر لاصق بدقة طباعة عالية — مناسب للزجاج والسيارات والديكورات الداخلية.",
-  },
-  {
-    id: "seethrough",
-    name: "سي ثرو",
-    pricePerSqm: 250,
-    description: "فينيل مثقب للواجهات الزجاجية — يعرض التصميم للخارج ويسمح بالرؤية من الداخل.",
-  },
-  {
-    id: "canvas",
-    name: "كانفاس",
-    pricePerSqm: 280,
-    description: "خامة قماشية فاخرة للتابلوهات والديكورات الداخلية بدقة ألوان ممتازة.",
-  },
-  {
-    id: "coated",
-    name: "كوتيد",
-    pricePerSqm: 250,
-  },
-{
-    id: "lamination",
-    name: "لامينيشن شفاف",
-    pricePerSqm: 220,
-    description: "ستيكر لاصق بدقة طباعة عالية — مناسب للزجاج والسيارات والديكورات الداخلية.",
-  },
-{
-    id: "vinyl+lamination",
-    name: "فينيل + طبقة حماية",
-    pricePerSqm: 300,
-    description: "ستيكر لاصق بدقة طباعة عالية — مناسب للزجاج والسيارات والديكورات الداخلية.",
-  },
-{
-    id: "vinyl+lamination+cutter",
-    name: "فينيل + طبقة حماية + تقطيع ليزر",
-    pricePerSqm: 380,
-    description: "ستيكر لاصق بدقة طباعة عالية — مناسب للزجاج والسيارات والديكورات الداخلية.",
-  },
+  { id: "banner", name: "بنر", pricePerSqm: 180, description: "خامة خارجية متينة ومقاومة للشمس والمطر — مناسبة لليافطات والإعلانات." },
+  { id: "flex", name: "فليكس", pricePerSqm: 300, description: "مخصص لليافطات المضيئة والواجهات — يمرر الإضاءة بألوان واضحة وجذابة." },
+  { id: "vinyl", name: "فينيل", pricePerSqm: 220, description: "ستيكر لاصق بدقة طباعة عالية — مناسب للزجاج والسيارات والديكورات الداخلية." },
+  { id: "seethrough", name: "سي ثرو", pricePerSqm: 250, description: "فينيل مثقب للواجهات الزجاجية — يعرض التصميم للخارج ويسمح بالرؤية من الداخل." },
+  { id: "canvas", name: "كانفاس", pricePerSqm: 280, description: "خامة قماشية فاخرة للتابلوهات والديكورات الداخلية بدقة ألوان ممتازة." },
+  { id: "coated", name: "كوتيد", pricePerSqm: 250, description: "ورق مطبوع بسطح ناعم وألوان واضحة — مناسب للبوسترات." },
+  { id: "lamination", name: "لامينيشن شفاف", pricePerSqm: 220, description: "طبقة شفافة لحماية المطبوعات من الخدش والرطوبة." },
+  { id: "vinyl+lamination", name: "فينيل + طبقة حماية", pricePerSqm: 300, description: "ستيكر فينيل بطبقة حماية تطوّل عمر الطباعة." },
+  { id: "vinyl+lamination+cutter", name: "فينيل + طبقة حماية + تقطيع ليزر", pricePerSqm: 380, description: "ستيكر فينيل بطبقة حماية ومقصوص على شكل التصميم." },
 ];
 
-// ============================================================
-// عناصر الصفحة
-// ============================================================
-const elements = {
-  form: document.getElementById("quoteForm"),
-  materialSelect: document.getElementById("materialSelect"),
-  unitPriceBadge: document.getElementById("unitPriceBadge"),
-  materialDescription: document.getElementById("materialDescription"),
-  unitRadios: document.querySelectorAll('input[name="unit"]'),
-  widthInput: document.getElementById("widthInput"),
-  heightInput: document.getElementById("heightInput"),
-  quantityInput: document.getElementById("quantityInput"),
-  qtyMinus: document.getElementById("qtyMinus"),
-  qtyPlus: document.getElementById("qtyPlus"),
-  customerName: document.getElementById("customerName"),
-  orderNotes: document.getElementById("orderNotes"),
-  formError: document.getElementById("formError"),
-  calculateBtn: document.getElementById("calculateBtn"),
-  resetBtn: document.getElementById("resetBtn"),
+// الخدمات: material = رقم الخامة في الحاسبة (لو ليها سعر بالمتر)
+const SERVICES = [
+  { title: "الدروع والهدايا التكريمية", items: [
+    { name: "دروع كريستال", desc: "دروع أنيقة للتكريم والمناسبات الرسمية بالاسم واللوجو." },
+    { name: "دروع خشب", desc: "دروع خشبية بطابع كلاسيكي للجهات والمدارس." },
+    { name: "أوسكارات", desc: "مجسمات أوسكار لتكريم المتفوقين والمتميزين." },
+  ] },
+  { title: "ستاندات العرض", items: [
+    { name: "رول أب", desc: "ستاند سهل الفرد والنقل للمعارض والمؤتمرات والمحلات." },
+  ] },
+  { title: "الأعلام", items: [
+    { name: "أعلام مكتب", desc: "أعلام صغيرة للمكاتب وقاعات الاجتماعات." },
+    { name: "أعلام 3 متر", desc: "أعلام بمقاس 3 متر للواجهات والمناسبات." },
+    { name: "أعلام 4 متر", desc: "أعلام بمقاس 4 متر للمساحات الكبيرة." },
+    { name: "أعلام ساري", desc: "أعلام للتركيب على الساري أمام المقرات." },
+  ] },
+  { title: "الطباعة الورقية والتجارية", items: [
+    { name: "طباعة شهادات", desc: "شهادات تقدير وتخرج بتصميم وطباعة واضحة." },
+    { name: "طباعة ديجتال", desc: "طباعة سريعة للكميات الصغيرة والمتوسطة." },
+  ] },
+  { title: "الدعاية والإعلان", items: [
+    { name: "بنر", desc: "لليافطات والإعلانات الخارجية.", material: "banner" },
+    { name: "فليكس", desc: "لليافطات المضيئة والواجهات.", material: "flex" },
+    { name: "فينيل", desc: "ستيكر للزجاج والسيارات والديكور.", material: "vinyl" },
+    { name: "سلفنة", desc: "طبقة حماية ولمعة للمطبوعات." },
+    { name: "كاتر بلوتر", desc: "قص الاستيكر والحروف على الشكل المطلوب." },
+    { name: "مشغولات إعلانية أخرى", desc: "عندك فكرة تانية؟ ابعتلنا تفاصيلها." },
+  ] },
+];
 
-  resultPanel: document.getElementById("resultPanel"),
-  emptyState: document.getElementById("emptyState"),
-  quoteOutput: document.getElementById("quoteOutput"),
-  quoteRef: document.getElementById("quoteRef"),
-  printQuoteRef: document.getElementById("printQuoteRef"),
-  resMaterialName: document.getElementById("resMaterialName"),
-  resTotalArea: document.getElementById("resTotalArea"),
-  resTotalPrice: document.getElementById("resTotalPrice"),
-  resUnitPrice: document.getElementById("resUnitPrice"),
-  resDimensions: document.getElementById("resDimensions"),
-  resSingleArea: document.getElementById("resSingleArea"),
-  resQuantity: document.getElementById("resQuantity"),
-  resDate: document.getElementById("resDate"),
-  resCustomerRow: document.getElementById("resCustomerRow"),
-  resCustomerName: document.getElementById("resCustomerName"),
-  resNotesRow: document.getElementById("resNotesRow"),
-  resOrderNotes: document.getElementById("resOrderNotes"),
-
-  previewBox: document.getElementById("previewBox"),
-  previewCenterText: document.getElementById("previewCenterText"),
-  previewWidthLabel: document.getElementById("previewWidthLabel"),
-  previewHeightLabel: document.getElementById("previewHeightLabel"),
-
-  pdfBtn: document.getElementById("pdfBtn"),
-  whatsappBtn: document.getElementById("whatsappBtn"),
-  copyBtn: document.getElementById("copyBtn"),
-  copyBtnText: document.getElementById("copyBtnText"),
-
-  ratesGrid: document.getElementById("ratesGrid"),
-  currentYear: document.getElementById("currentYear"),
-  toast: document.getElementById("toast"),
-};
-
+const $ = (id) => document.getElementById(id);
+const fmt = (v) => new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(v);
 let currentUnit = "m";
 let latestQuote = null;
 let toastTimer = null;
 
-// ============================================================
-// أدوات مساعدة للتنسيق
-// ============================================================
-function formatNumber(value, maxDecimals = 2) {
-  return new Intl.NumberFormat("en-US", {
-    minimumFractionDigits: 0,
-    maximumFractionDigits: maxDecimals,
-  }).format(value);
-}
-
-function formatArea(value) {
-  return new Intl.NumberFormat("en-US", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }).format(value);
-}
-
-function formatPrice(value) {
-  const hasDecimals = Math.abs(value - Math.round(value)) > 0.001;
-  return new Intl.NumberFormat("en-US", {
-    minimumFractionDigits: hasDecimals ? 2 : 0,
-    maximumFractionDigits: 2,
-  }).format(value);
-}
-
-function formatArabicDate(date) {
-  return new Intl.DateTimeFormat("ar-EG", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  }).format(date);
-}
-
-function generateQuoteRef() {
-  const now = new Date();
-  const suffix = String(now.getHours()).padStart(2, "0") +
-    String(now.getMinutes()).padStart(2, "0") +
-    String(now.getSeconds()).padStart(2, "0");
-  const rand = Math.floor(10 + Math.random() * 89);
-  return `#TP-${now.getFullYear().toString().slice(-2)}${suffix.slice(-3)}${rand}`;
-}
-
-function getSelectedMaterial() {
-  return MATERIALS.find((m) => m.id === elements.materialSelect.value) || MATERIALS[0];
-}
-
-function showError(message) {
-  elements.formError.textContent = message;
-  elements.formError.hidden = false;
-}
-
-function clearError() {
-  elements.formError.textContent = "";
-  elements.formError.hidden = true;
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
 }
 
 function showToast(message) {
-  if (toastTimer) clearTimeout(toastTimer);
-  elements.toast.textContent = message;
-  elements.toast.hidden = false;
-  toastTimer = setTimeout(() => {
-    elements.toast.hidden = true;
-  }, 2600);
+  clearTimeout(toastTimer);
+  $("toast").textContent = message;
+  $("toast").hidden = false;
+  toastTimer = setTimeout(() => { $("toast").hidden = true; }, 2600);
 }
 
-// ============================================================
-// تهيئة القائمة المنسدلة وبطاقات الأسعار
-// ============================================================
-function populateMaterials() {
-  elements.materialSelect.innerHTML = "";
-  elements.ratesGrid.innerHTML = "";
+function openWhatsApp(message) {
+  window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+}
 
-  MATERIALS.forEach((mat) => {
-    const opt = document.createElement("option");
-    opt.value = mat.id;
-    opt.textContent = `${mat.name} — ${mat.pricePerSqm} ${STORE_CONFIG.currency}/م²`;
-    elements.materialSelect.appendChild(opt);
+function printSheet(title, rows) {
+  $("printSheet").replaceChildren(
+    el("h1", { textContent: STORE_CONFIG.name }),
+    el("p", { textContent: `${STORE_CONFIG.address} | ${STORE_CONFIG.phone}` }),
+    el("h2", { textContent: title }),
+    detailList(rows),
+    el("p", { textContent: "عرض مبدئي، والسعر النهائي يتأكد مع المطبعة." })
+  );
+  if (!rows.some(([k]) => k === "التاريخ")) $("printSheet").append(el("p", { textContent: new Date().toLocaleDateString("ar-EG") }));
+  document.body.classList.add("printing");
+  window.print();
+}
+window.addEventListener("afterprint", () => document.body.classList.remove("printing"));
 
-    const card = document.createElement("button");
-    card.type = "button";
-    card.className = "rate-card";
-    card.dataset.materialId = mat.id;
-    card.innerHTML = `
-      <span class="rate-card-name">${mat.name}</span>
-      <span class="rate-card-price">${formatPrice(mat.pricePerSqm)} <span>${STORE_CONFIG.currency} / م²</span></span>
-    `;
-    card.addEventListener("click", () => {
-      elements.materialSelect.value = mat.id;
-      updateMaterialMeta();
-      if (latestQuote) calculateQuote({ silentScroll: true });
-      elements.materialSelect.focus({ preventScroll: true });
+function detailList(rows) {
+  return el("dl", {}, ...rows.map(([k, v]) => el("div", {}, el("dt", { textContent: k }), el("dd", { textContent: v }))));
+}
+
+/* ---------- الخدمات ---------- */
+function scrollToSection(id) {
+  $(id).scrollIntoView({ behavior: "smooth" });
+}
+
+function renderServices() {
+  SERVICES.forEach((group) => {
+    const grid = el("div", { className: "grid" });
+    const options = el("optgroup", { label: group.title });
+
+    group.items.forEach((item) => {
+      options.append(el("option", { value: item.name, textContent: item.name }));
+
+      const actions = el("div", { className: "row" });
+      const add = el("button", { type: "button", className: "btn add-btn", textContent: "أضف للطلب" });
+      add.addEventListener("click", () => {
+        $("orderService").value = item.name;
+        scrollToSection("order");
+        showToast(`تم اختيار: ${item.name}`);
+      });
+      const ask = el("button", { type: "button", className: "btn ghost ask-btn", textContent: "استفسار" });
+      ask.addEventListener("click", () => openWhatsApp(`السلام عليكم، عايز أستفسر عن: ${item.name}`));
+      actions.append(add, ask);
+
+      if (item.material) {
+        const calc = el("button", { type: "button", className: "btn ghost calc-btn", textContent: "احسب السعر" });
+        calc.addEventListener("click", () => { selectMaterial(item.material); scrollToSection("calculator"); });
+        actions.append(calc);
+      }
+      grid.append(el("article", { className: "card" }, el("h4", { textContent: item.name }), el("p", { textContent: item.desc }), actions));
     });
-    elements.ratesGrid.appendChild(card);
-  });
 
+    $("servicesList").append(el("h3", { textContent: group.title }), grid);
+    $("orderService").append(options);
+  });
+  $("orderService").prepend(el("option", { value: "", textContent: "اختر الخدمة", selected: true }));
+}
+
+/* ---------- الحاسبة ---------- */
+const selectedMaterial = () => MATERIALS.find((m) => m.id === $("materialSelect").value) || MATERIALS[0];
+
+function updateMaterialMeta() {
+  const mat = selectedMaterial();
+  $("unitPriceBadge").textContent = `${fmt(mat.pricePerSqm)} ${STORE_CONFIG.currency} / م²`;
+  $("materialDescription").textContent = mat.description;
+  document.querySelectorAll(".rate-card").forEach((c) => c.classList.toggle("is-selected", c.dataset.id === mat.id));
+}
+
+function selectMaterial(id) {
+  $("materialSelect").value = id;
+  updateMaterialMeta();
+  if (latestQuote) calculateQuote();
+}
+
+function renderMaterials() {
+  MATERIALS.forEach((mat) => {
+    $("materialSelect").append(el("option", { value: mat.id, textContent: `${mat.name} — ${mat.pricePerSqm} ${STORE_CONFIG.currency}/م²` }));
+    const card = el("button", { type: "button", className: "rate-card" },
+      el("strong", { textContent: mat.name }), el("span", { textContent: `${fmt(mat.pricePerSqm)} ${STORE_CONFIG.currency} / م²` }));
+    card.dataset.id = mat.id;
+    card.addEventListener("click", () => selectMaterial(mat.id));
+    $("ratesGrid").append(card);
+  });
   updateMaterialMeta();
 }
 
-function updateMaterialMeta() {
-  const mat = getSelectedMaterial();
-  elements.unitPriceBadge.textContent = `${formatPrice(mat.pricePerSqm)} ${STORE_CONFIG.currency} / م²`;
-  elements.materialDescription.textContent = mat.description;
-
-  document.querySelectorAll(".rate-card").forEach((card) => {
-    card.classList.toggle("is-selected", card.dataset.materialId === mat.id);
-  });
+function clearQuote() {
+  latestQuote = null;
+  $("quoteOutput").hidden = true;
+  $("emptyState").hidden = false;
 }
 
-// ============================================================
-// تبديل وحدة القياس (متر / سنتيمتر) مع تحويل القيم المدخلة
-// ============================================================
-function applyUnit(newUnit) {
-  if (newUnit === currentUnit) return;
+function calculateQuote() {
+  $("formError").hidden = true;
+  const width = Number($("widthInput").value);
+  const height = Number($("heightInput").value);
+  const qty = Number($("quantityInput").value);
 
-  const widthVal = parseFloat(elements.widthInput.value);
-  const heightVal = parseFloat(elements.heightInput.value);
-
-  if (newUnit === "cm") {
-    if (!Number.isNaN(widthVal) && widthVal > 0) {
-      elements.widthInput.value = Number((widthVal * 100).toFixed(1));
-    }
-    if (!Number.isNaN(heightVal) && heightVal > 0) {
-      elements.heightInput.value = Number((heightVal * 100).toFixed(1));
-    }
-    elements.widthInput.placeholder = "مثال: 200";
-    elements.heightInput.placeholder = "مثال: 300";
-    elements.widthInput.step = "1";
-    elements.heightInput.step = "1";
-  } else {
-    if (!Number.isNaN(widthVal) && widthVal > 0) {
-      elements.widthInput.value = Number((widthVal / 100).toFixed(2));
-    }
-    if (!Number.isNaN(heightVal) && heightVal > 0) {
-      elements.heightInput.value = Number((heightVal / 100).toFixed(2));
-    }
-    elements.widthInput.placeholder = "مثال: 2";
-    elements.heightInput.placeholder = "مثال: 3";
-    elements.widthInput.step = "0.1";
-    elements.heightInput.step = "0.1";
-  }
-
-  currentUnit = newUnit;
-  const labelText = newUnit === "cm" ? "(سم)" : "(م)";
-  const shortText = newUnit === "cm" ? "سم" : "م";
-
-  document.querySelectorAll("[data-unit-label]").forEach((el) => {
-    el.textContent = labelText;
-  });
-  document.querySelectorAll("[data-unit-short]").forEach((el) => {
-    el.textContent = shortText;
-  });
-
-  if (latestQuote) {
-    calculateQuote({ silentScroll: true, keepRef: true });
-  }
-}
-
-// ============================================================
-// رسم معاينة تناسب العرض × الارتفاع
-// ============================================================
-function updateDimensionPreview(widthMeters, heightMeters, displayW, displayH, unitLabel, singleArea) {
-  const maxWidth = 190;
-  const maxHeight = 112;
-  const ratio = widthMeters / heightMeters;
-
-  let boxW;
-  let boxH;
-  if (ratio >= maxWidth / maxHeight) {
-    boxW = maxWidth;
-    boxH = Math.max(44, maxWidth / ratio);
-  } else {
-    boxH = maxHeight;
-    boxW = Math.max(66, maxHeight * ratio);
-  }
-
-  elements.previewBox.style.width = `${Math.round(boxW)}px`;
-  elements.previewBox.style.height = `${Math.round(boxH)}px`;
-  elements.previewCenterText.textContent = `${formatArea(singleArea)} م²`;
-  elements.previewWidthLabel.textContent = `${formatNumber(displayW)} ${unitLabel}`;
-  elements.previewHeightLabel.textContent = `${formatNumber(displayH)} ${unitLabel}`;
-}
-
-// ============================================================
-// حساب السعر وعرض النتيجة
-// ============================================================
-function calculateQuote(options = {}) {
-  const { silentScroll = false, keepRef = false } = options;
-  clearError();
-
-  const material = getSelectedMaterial();
-  const rawWidth = parseFloat(elements.widthInput.value);
-  const rawHeight = parseFloat(elements.heightInput.value);
-  const rawQty = parseInt(elements.quantityInput.value, 10);
-
-  if (Number.isNaN(rawWidth) || rawWidth <= 0) {
-    showError("من فضلك أدخل عرضاً صحيحاً أكبر من صفر.");
-    elements.widthInput.focus();
+  let error = "";
+  if (!(width > 0)) error = "من فضلك أدخل عرضاً صحيحاً أكبر من صفر.";
+  else if (!(height > 0)) error = "من فضلك أدخل ارتفاعاً صحيحاً أكبر من صفر.";
+  else if (!Number.isInteger(qty) || qty < 1) error = "الكمية لازم تكون عدد صحيح (1 على الأقل).";
+  if (error) {
+    clearQuote();
+    $("formError").textContent = error;
+    $("formError").hidden = false;
     return null;
   }
 
-  if (Number.isNaN(rawHeight) || rawHeight <= 0) {
-    showError("من فضلك أدخل ارتفاعاً صحيحاً أكبر من صفر.");
-    elements.heightInput.focus();
-    return null;
-  }
+  const factor = currentUnit === "cm" ? 100 : 1;
+  const material = selectedMaterial();
+  const area = (width / factor) * (height / factor) * qty;
+  const ref = latestQuote ? latestQuote.ref : `#TP-${String(Date.now()).slice(-7)}`;
+  const unit = currentUnit === "cm" ? "سم" : "م";
+  const rows = [
+    ["التاريخ", new Intl.DateTimeFormat("ar-EG", { dateStyle: "long" }).format(new Date())],
+    ["الخامة", material.name],
+    ["سعر المتر", `${fmt(material.pricePerSqm)} ${STORE_CONFIG.currency}`],
+    ["المقاس", `${width} × ${height} ${unit}`],
+    ["الكمية", String(qty)],
+    ["المساحة الإجمالية", `${fmt(area)} م²`],
+  ];
+  const customer = $("customerName").value.trim();
+  const notes = $("orderNotes").value.trim();
+  if (customer) rows.push(["العميل", customer]);
+  if (notes) rows.push(["ملاحظات", notes]);
 
-  if (Number.isNaN(rawQty) || rawQty < 1) {
-    showError("من فضلك أدخل كمية صحيحة (قطعة واحدة على الأقل).");
-    elements.quantityInput.focus();
-    return null;
-  }
-
-  const widthMeters = currentUnit === "cm" ? rawWidth / 100 : rawWidth;
-  const heightMeters = currentUnit === "cm" ? rawHeight / 100 : rawHeight;
-  const singleArea = widthMeters * heightMeters;
-  const totalArea = singleArea * rawQty;
-  const totalPrice = totalArea * material.pricePerSqm;
-  const unitLabel = currentUnit === "cm" ? "سم" : "م";
-  const quoteRef = keepRef && latestQuote ? latestQuote.ref : generateQuoteRef();
-  const dateText = formatArabicDate(new Date());
-  const customer = elements.customerName.value.trim();
-  const notes = elements.orderNotes.value.trim();
-
-  latestQuote = {
-    ref: quoteRef,
-    dateText,
-    material,
-    unit: currentUnit,
-    unitLabel,
-    rawWidth,
-    rawHeight,
-    widthMeters,
-    heightMeters,
-    singleArea,
-    quantity: rawQty,
-    totalArea,
-    totalPrice,
-    customer,
-    notes,
-  };
-
-  renderQuote(latestQuote);
-
-  // تمرير ناعم لنتيجة العرض على شاشات الموبايل
-  if (!silentScroll && window.innerWidth < 900) {
-    elements.resultPanel.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
+  latestQuote = { ref, rows, total: area * material.pricePerSqm };
+  $("quoteRef").textContent = ref;
+  $("resTotalPrice").textContent = fmt(latestQuote.total);
+  $("quoteDetails").replaceChildren(...detailList(rows).children);
+  $("emptyState").hidden = true;
+  $("quoteOutput").hidden = false;
   return latestQuote;
 }
 
-function renderQuote(q) {
-  elements.emptyState.hidden = true;
-  elements.quoteOutput.hidden = false;
-
-  // إعادة تشغيل أنيميشن الظهور بسلاسة
-  elements.quoteOutput.classList.remove("is-fresh");
-  void elements.quoteOutput.offsetWidth;
-  elements.quoteOutput.classList.add("is-fresh");
-
-  elements.quoteRef.textContent = q.ref;
-  elements.printQuoteRef.textContent = `${q.ref} • ${q.dateText}`;
-  elements.resMaterialName.textContent = q.material.name;
-  elements.resTotalArea.textContent = formatArea(q.totalArea);
-  elements.resTotalPrice.textContent = formatPrice(q.totalPrice);
-  elements.resUnitPrice.textContent = `${formatPrice(q.material.pricePerSqm)} ${STORE_CONFIG.currency} / م²`;
-
-  const dimText =
-    q.unit === "cm"
-      ? `${formatNumber(q.rawWidth)} × ${formatNumber(q.rawHeight)} سم (${formatNumber(q.widthMeters)} × ${formatNumber(q.heightMeters)} م)`
-      : `${formatNumber(q.widthMeters)} × ${formatNumber(q.heightMeters)} م`;
-  elements.resDimensions.textContent = dimText;
-
-  elements.resSingleArea.textContent = `${formatArea(q.singleArea)} م²`;
-  elements.resQuantity.textContent =
-    q.quantity === 1 ? "قطعة واحدة" : q.quantity === 2 ? "قطعتان" : `${q.quantity} قطع`;
-  elements.resDate.textContent = q.dateText;
-
-  if (q.customer) {
-    elements.resCustomerRow.hidden = false;
-    elements.resCustomerName.textContent = q.customer;
-  } else {
-    elements.resCustomerRow.hidden = true;
-  }
-
-  if (q.notes) {
-    elements.resNotesRow.hidden = false;
-    elements.resOrderNotes.textContent = q.notes;
-  } else {
-    elements.resNotesRow.hidden = true;
-  }
-
-  updateDimensionPreview(
-    q.widthMeters,
-    q.heightMeters,
-    q.rawWidth,
-    q.rawHeight,
-    q.unitLabel,
-    q.singleArea
-  );
-}
-
-// ============================================================
-// نص الرسالة لواتساب والنسخ
-// ============================================================
-function buildOrderMessage(q) {
-  const lines = [
-    `السلام عليكم، أرغب في طلب طباعة من *${STORE_CONFIG.name}*`,
+function quoteMessage(q) {
+  return [
+    `السلام عليكم، أرغب في طلب طباعة من ${STORE_CONFIG.name}`,
     `رقم العرض: ${q.ref}`,
-    `التاريخ: ${q.dateText}`,
-    "------------------------",
-    `• الخامة: ${q.material.name}`,
-    `• سعر المتر: ${formatPrice(q.material.pricePerSqm)} ${STORE_CONFIG.currency}`,
-    `• المقاس: ${formatNumber(q.rawWidth)} ${q.unitLabel} × ${formatNumber(q.rawHeight)} ${q.unitLabel}`,
-    `• مساحة القطعة: ${formatArea(q.singleArea)} م²`,
-    `• الكمية: ${q.quantity}`,
-    `• الإجمالي بالمتر المربع: ${formatArea(q.totalArea)} م²`,
-    `*• السعر النهائي المبدئي: ${formatPrice(q.totalPrice)} ${STORE_CONFIG.currency}*`,
+    ...q.rows.map(([k, v]) => `• ${k}: ${v}`),
+    `• السعر المبدئي: ${fmt(q.total)} ${STORE_CONFIG.currency}`,
+  ].join("\n");
+}
+
+function applyUnit(unit) {
+  if (unit === currentUnit) return;
+  ["widthInput", "heightInput"].forEach((id) => {
+    const v = Number($(id).value);
+    if (v > 0) $(id).value = Number((unit === "cm" ? v * 100 : v / 100).toFixed(4));
+  });
+  currentUnit = unit;
+  document.querySelectorAll("[data-unit-label]").forEach((n) => { n.textContent = unit === "cm" ? "(سم)" : "(م)"; });
+  if (latestQuote) calculateQuote();
+}
+
+/* ---------- الطلب السريع ---------- */
+function orderRows() {
+  if (!$("orderForm").reportValidity()) return null;
+  const rows = [
+    ["اسم العميل", $("orderName").value.trim()],
+    ["الخدمة", $("orderService").value],
+    ["المقاس أو الكمية", $("orderSize").value.trim()],
   ];
-
-  if (q.customer) {
-    lines.push(`• اسم العميل: ${q.customer}`);
-  }
-  if (q.notes) {
-    lines.push(`• ملاحظات: ${q.notes}`);
-  }
-
-  lines.push("------------------------");
-  lines.push(`العنوان: ${STORE_CONFIG.address}`);
-  lines.push(`موبايل وواتساب: ${STORE_CONFIG.phone}`);
-  lines.push(`لتحويل الكاش: ${STORE_CONFIG.cashNumber}`);
-  lines.push(`البريد الإلكتروني: ${STORE_CONFIG.email}`);
-
-  return lines.join("\n");
+  const notes = $("orderDetails").value.trim();
+  if (notes) rows.push(["ملاحظات", notes]);
+  return rows;
 }
 
-// ============================================================
-// ربط الأحداث
-// ============================================================
-elements.form.addEventListener("submit", (e) => {
+/* ---------- ربط الأحداث ---------- */
+renderServices();
+renderMaterials();
+$("currentYear").textContent = new Date().getFullYear();
+
+$("navToggle").addEventListener("click", () => {
+  const open = $("navLinks").classList.toggle("open");
+  $("navToggle").setAttribute("aria-expanded", open);
+});
+$("navLinks").addEventListener("click", (e) => {
+  if (e.target.tagName !== "A") return;
+  $("navLinks").classList.remove("open");
+  $("navToggle").setAttribute("aria-expanded", "false");
+});
+
+$("quoteForm").addEventListener("submit", (e) => { e.preventDefault(); latestQuote = null; calculateQuote(); });
+// أي تعديل في البيانات يحدّث العرض فوراً، عشان ما يتبعتش سعر قديم
+$("quoteForm").addEventListener("input", (e) => {
+  if (e.target.name !== "unit" && latestQuote) calculateQuote();
+});
+$("materialSelect").addEventListener("change", () => selectMaterial($("materialSelect").value));
+document.querySelectorAll('input[name="unit"]').forEach((r) => r.addEventListener("change", () => applyUnit(r.value)));
+[["qtyMinus", -1], ["qtyPlus", 1]].forEach(([id, step]) => $(id).addEventListener("click", () => {
+  $("quantityInput").value = Math.max(1, (parseInt($("quantityInput").value, 10) || 1) + step);
+  if (latestQuote) calculateQuote();
+}));
+$("resetBtn").addEventListener("click", () => {
+  ["widthInput", "heightInput", "customerName", "orderNotes"].forEach((id) => { $(id).value = ""; });
+  $("quantityInput").value = "1";
+  $("formError").hidden = true;
+  clearQuote();
+});
+
+$("whatsappBtn").addEventListener("click", () => { const q = calculateQuote(); if (q) openWhatsApp(quoteMessage(q)); });
+$("pdfBtn").addEventListener("click", () => {
+  const q = calculateQuote();
+  if (q) printSheet(`عرض سعر ${q.ref}`, [...q.rows, ["السعر المبدئي", `${fmt(q.total)} ${STORE_CONFIG.currency}`]]);
+});
+$("copyBtn").addEventListener("click", async () => {
+  const q = calculateQuote();
+  if (!q) return;
+  try { await navigator.clipboard.writeText(quoteMessage(q)); showToast("تم نسخ التفاصيل"); }
+  catch { showToast("تعذّر النسخ من المتصفح"); }
+});
+$("copyCashBtn").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(STORE_CONFIG.cashNumber); showToast("تم نسخ رقم الكاش"); }
+  catch { showToast(`رقم الكاش: ${STORE_CONFIG.cashNumber}`); }
+});
+
+$("orderForm").addEventListener("submit", (e) => {
   e.preventDefault();
-  calculateQuote();
+  const rows = orderRows();
+  if (rows) openWhatsApp([`السلام عليكم، طلب جديد من موقع ${STORE_CONFIG.name}`, ...rows.map(([k, v]) => `• ${k}: ${v}`)].join("\n"));
 });
-
-elements.materialSelect.addEventListener("change", () => {
-  updateMaterialMeta();
-  if (latestQuote) {
-    calculateQuote({ silentScroll: true, keepRef: true });
-  }
+$("orderPdfBtn").addEventListener("click", () => {
+  const rows = orderRows();
+  if (rows) printSheet("طلب عرض سعر مبدئي", [...rows, ["السعر", "يتحدد مع المطبعة"]]);
 });
-
-elements.unitRadios.forEach((radio) => {
-  radio.addEventListener("change", (e) => {
-    if (e.target.checked) applyUnit(e.target.value);
-  });
-});
-
-elements.qtyMinus.addEventListener("click", () => {
-  const current = parseInt(elements.quantityInput.value, 10) || 1;
-  elements.quantityInput.value = Math.max(1, current - 1);
-  if (latestQuote) calculateQuote({ silentScroll: true, keepRef: true });
-});
-
-elements.qtyPlus.addEventListener("click", () => {
-  const current = parseInt(elements.quantityInput.value, 10) || 0;
-  elements.quantityInput.value = Math.max(1, current + 1);
-  if (latestQuote) calculateQuote({ silentScroll: true, keepRef: true });
-});
-
-elements.resetBtn.addEventListener("click", () => {
-  elements.widthInput.value = "";
-  elements.heightInput.value = "";
-  elements.quantityInput.value = "1";
-  elements.customerName.value = "";
-  elements.orderNotes.value = "";
-  clearError();
-  latestQuote = null;
-  elements.quoteOutput.hidden = true;
-  elements.emptyState.hidden = false;
-  elements.widthInput.focus();
-});
-
-elements.pdfBtn.addEventListener("click", () => {
-  const q = latestQuote || calculateQuote({ silentScroll: true });
-  if (!q) return;
-  window.print();
-});
-
-elements.whatsappBtn.addEventListener("click", () => {
-  const q = latestQuote || calculateQuote({ silentScroll: true });
-  if (!q) return;
-  const message = buildOrderMessage(q);
-  const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
-  window.open(waUrl, "_blank", "noopener,noreferrer");
-});
-
-elements.copyBtn.addEventListener("click", async () => {
-  const q = latestQuote || calculateQuote({ silentScroll: true });
-  if (!q) return;
-  const plainMessage = buildOrderMessage(q).replace(/\*/g, "");
-
-  try {
-    await navigator.clipboard.writeText(plainMessage);
-    elements.copyBtnText.textContent = "تم نسخ التفاصيل ✓";
-    showToast("تم نسخ تفاصيل عرض السعر بنجاح");
-    setTimeout(() => {
-      elements.copyBtnText.textContent = "نسخ تفاصيل العرض";
-    }, 2200);
-  } catch {
-    showToast("تعذّر النسخ التلقائي من المتصفح");
-  }
-});
-
-const copyCashBtn = document.getElementById("copyCashBtn");
-if (copyCashBtn) {
-  copyCashBtn.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(STORE_CONFIG.cashNumber);
-      showToast(`تم نسخ رقم تحويل الكاش: ${STORE_CONFIG.cashNumber}`);
-    } catch {
-      showToast(`رقم تحويل الكاش: ${STORE_CONFIG.cashNumber}`);
-    }
-  });
-}
-
-// تهيئة أولية عند فتح الصفحة
-elements.currentYear.textContent = String(new Date().getFullYear());
-populateMaterials();
