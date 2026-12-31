@@ -20,7 +20,7 @@ const MATERIALS = [
   {
     id: "banner",
     name: "بنر",
-    pricePerSqm: 180,
+    pricePerSqm: 170,
     description: "خامة خارجية متينة ومقاومة للشمس والمطر — مناسبة لليافطات والإعلانات.",
   },
   {
